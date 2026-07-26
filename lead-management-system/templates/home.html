@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lead Capture</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <nav>
+      <strong>Digital Heroes CRM</strong>
+      <a href="/login">Access dashboard</a>
+    </nav>
+
+    <div class="container hero">
+      <div class="card">
+        <h1>Capture leads like a real sales team.</h1>
+        <p>Turn website visitors into tracked opportunities with a professional workflow for qualification, assignment, and follow-up.</p>
+        <form action="/leads" method="post">
+          <input name="name" placeholder="Full name" required />
+          <input name="email" type="email" placeholder="Email" required />
+          <input name="company" placeholder="Company" required />
+          <select name="source">
+            <option>Website</option>
+            <option>Referral</option>
+            <option>LinkedIn</option>
+            <option>Cold Outreach</option>
+          </select>
+          <button type="submit">Submit lead</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>What the platform supports</h2>
+        <ul>
+          <li>Public lead capture form</li>
+          <li>Separate admin and member logins</li>
+          <li>Status pipeline and activity trail</li>
+          <li>REST-style lead API for integrations</li>
+        </ul>
+        <p><strong>Try the demo accounts:</strong> admin / admin or member / member</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <p class="flash-{{ category }}">{{ message }}</p>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+      </div>
+    </div>
+  </body>
+</html>

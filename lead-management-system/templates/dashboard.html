@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <nav>
+      <strong>Lead Dashboard</strong>
+      <a href="/logout">Logout</a>
+    </nav>
+
+    <div class="container">
+      <div class="card">
+        <h1>Welcome, {{ g.user['username'] }}</h1>
+        <p>Role: <span class="badge">{{ g.user['role'] }}</span></p>
+        <p>This workspace is designed for a small sales team managing leads from capture to qualification.</p>
+      </div>
+
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Company</th><th>Status</th><th>Assigned</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for lead in leads %}
+            <tr>
+              <td>{{ lead['id'] }}</td>
+              <td>{{ lead['name'] }}</td>
+              <td>{{ lead['company'] }}</td>
+              <td>{{ lead['status'] }}</td>
+              <td>{{ lead['assigned_to'] or 'Unassigned' }}</td>
+              <td><a href="/leads/{{ lead['id'] }}">Open</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
